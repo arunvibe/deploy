@@ -428,7 +428,13 @@ if(isIssuePage){
 const issueRoot=document.getElementById('issuePage');
 issueRoot.innerHTML='<form id="modalForm" class="issue-page-form" novalidate>'+body+'<div class="formactions"><button type="button" class="btn" id="cancelModal">Cancel</button><button class="btn primary" type="submit">'+submitText+'</button></div></form>';
 root.innerHTML='';
-page('issue');
+['dashboard','inventory','patients','history','purchases','manufacturing','accounts'].forEach(name=>document.getElementById(name+'Page')?.classList.add('hidden'));
+issueRoot.classList.remove('hidden');
+document.querySelectorAll('[data-page]').forEach(button=>button.classList.toggle('active',button.dataset.page==='issue'));
+document.getElementById('crumb').textContent='Issue medicine';
+document.getElementById('pageTitle').textContent='Issue medicine';
+document.getElementById('pageSub').textContent='Record a patient visit and dispense medicines.';
+document.getElementById('quickIssue').classList.add('hidden');
 }else{
 root.innerHTML='<div class="modalback" id="modalback"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modalhead"><h2 id="modalTitle">'+title+'</h2><button class="close" id="closeModal" aria-label="Close">×</button></div><form id="modalForm">'+body+'<div class="formactions"><button type="button" class="btn" id="cancelModal">Cancel</button><button class="btn primary" type="submit">'+submitText+'</button></div></form></div></div>';
 }
