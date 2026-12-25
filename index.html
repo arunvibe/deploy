@@ -431,7 +431,7 @@ root.innerHTML='';
 }else{
 root.innerHTML='<div class="modalback" id="modalback"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modalhead"><h2 id="modalTitle">'+title+'</h2><button class="close" id="closeModal" aria-label="Close">×</button></div><form id="modalForm">'+body+'<div class="formactions"><button type="button" class="btn" id="cancelModal">Cancel</button><button class="btn primary" type="submit">'+submitText+'</button></div></form></div></div>';
 }
-document.getElementById('closeModal').onclick=closeModal;document.getElementById('cancelModal').onclick=closeModal;
+document.getElementById('closeModal')?.addEventListener('click',closeModal);document.getElementById('cancelModal')?.addEventListener('click',closeModal);
 document.getElementById('modalback')?.addEventListener('click',e=>{if(e.target.id==='modalback')closeModal()});
 document.getElementById('modalForm').onsubmit=e=>{e.preventDefault();onSubmit(new FormData(e.target))};
 }
