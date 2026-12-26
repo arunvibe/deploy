@@ -767,5 +767,6 @@ document.getElementById('addProductionBtn').addEventListener('click',production)
  renderMfg();
 })();
 
+const greetingHour=new Date().getHours();document.getElementById('pageTitle').textContent=(greetingHour<12?'Good morning':greetingHour<17?'Good afternoon':'Good evening')+' 👋';
 initCloud();
 </script></body></html>
