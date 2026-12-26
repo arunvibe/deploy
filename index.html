@@ -265,11 +265,13 @@ tbody tr:hover td{background:#f5faf7}
 .btn,.nav button{transition:background-color .18s ease,color .18s ease,border-color .18s ease,box-shadow .18s ease,transform .18s ease}
 .btn:hover:not(:disabled){transform:translateY(-1px)}
 .btn:active:not(:disabled){transform:translateY(0)}
-/* Tiny dashboard mascot: a playful, low-key running dinosaur */
+/* Custom two-tone capsule mascot with a restrained sparkle trail */
 .pagehead{position:relative;overflow:hidden}
 .pagehead>*{position:relative;z-index:1}
-.pagehead::after{content:"💊";position:absolute;z-index:0;left:0;bottom:3px;font-size:27px;line-height:1;pointer-events:none;opacity:.88;filter:drop-shadow(0 2px 1px rgba(0,0,0,.12));animation:mtDinoRun 14s linear infinite}
-@keyframes mtDinoRun{0%{transform:translateX(-45px) translateY(0)}8%{transform:translateX(8vw) translateY(-3px)}16%{transform:translateX(16vw) translateY(0)}24%{transform:translateX(24vw) translateY(-3px)}32%{transform:translateX(32vw) translateY(0)}40%{transform:translateX(40vw) translateY(-3px)}48%{transform:translateX(48vw) translateY(0)}56%{transform:translateX(56vw) translateY(-3px)}64%{transform:translateX(64vw) translateY(0)}72%{transform:translateX(72vw) translateY(-3px)}80%{transform:translateX(80vw) translateY(0)}88%{transform:translateX(88vw) translateY(-3px)}100%{transform:translateX(calc(100vw + 60px)) translateY(0)}}
+.pagehead::after{content:"";position:absolute;z-index:0;left:0;bottom:7px;width:34px;height:15px;border:1.5px solid rgba(255,255,255,.9);border-radius:999px;background:linear-gradient(90deg,#fff 0 49%,#70d6b0 50% 100%);box-shadow:0 2px 7px rgba(0,0,0,.18),inset 0 0 0 1px rgba(20,80,60,.08);transform-origin:center;pointer-events:none;animation:mtCapsuleRun 13s linear infinite}
+.pagehead::before{content:"✦";position:absolute;z-index:0;left:0;bottom:10px;color:#ffe28a;font-size:13px;line-height:1;text-shadow:0 0 7px rgba(255,226,138,.55);pointer-events:none;animation:mtCapsuleSpark 13s linear infinite}
+@keyframes mtCapsuleRun{0%{transform:translate(-45px,0) rotate(-28deg)}8%{transform:translate(8vw,-3px) rotate(-18deg)}16%{transform:translate(16vw,0) rotate(-28deg)}24%{transform:translate(24vw,-3px) rotate(-18deg)}32%{transform:translate(32vw,0) rotate(-28deg)}40%{transform:translate(40vw,-3px) rotate(-18deg)}48%{transform:translate(48vw,0) rotate(-28deg)}56%{transform:translate(56vw,-3px) rotate(-18deg)}64%{transform:translate(64vw,0) rotate(-28deg)}72%{transform:translate(72vw,-3px) rotate(-18deg)}80%{transform:translate(80vw,0) rotate(-28deg)}88%{transform:translate(88vw,-3px) rotate(-18deg)}100%{transform:translate(calc(100vw + 60px),0) rotate(-28deg)}}
+@keyframes mtCapsuleSpark{0%,5%{transform:translate(-55px,0);opacity:0}12%,82%{transform:translate(calc(8vw - 13px),-3px);opacity:.9}100%{transform:translate(calc(100vw + 45px),0);opacity:0}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 </head>
