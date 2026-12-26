@@ -588,7 +588,7 @@ document.getElementById('medicineExcelFile')?.addEventListener('change',async e=
    const company=norm(cols.company)||'Not specified';
    const name=baseName.toLowerCase().endsWith(company.toLowerCase())&&company!=='Not specified'?norm(baseName.slice(0,-company.length)):baseName;
    if(!name)return;
-   const category=norm(cols['medicine category']||cols['medicine category ']||cols.category)||'Medicine';
+   const rawCategory=norm(cols['medicine category']||cols['medicine category ']||cols.category||Object.entries(cols).find(([k])=>k.startsWith('medicine cate'))?.[1])||'Medicine';const categoryAliases={tablet:'Tablet',tablets:'Tablet',tab:'Tablet',capsule:'Capsule',capsules:'Capsule',cap:'Capsule',softgel:'Softgel',softgels:'Softgel',syrup:'Syrup',syrups:'Syrup',liquid:'Syrup',liquids:'Syrup',arishtam:'Arishtam',oil:'Oil',ointment:'Ointment',cream:'Ointment',choornam:'Choornam',churnam:'Choornam',powder:'Choornam',legiyam:'Legiyam',lehyam:'Legiyam',kashayam:'Kashayam',decoction:'Kashayam'};const category=categoryAliases[rawCategory.toLowerCase()]||rawCategory.charAt(0).toUpperCase()+rawCategory.slice(1).toLowerCase();
    const key=(name+'|'+company).toLowerCase();
    const x=products.get(key)||{name,company,category,paid:0,free:0,mrp:num(cols['mrp=sum(']||cols.mrp),rate:num(cols.rate),gst:num(String(cols.gst??'').replace('%','')),unitCost:num(cols['our price']),pack:norm(cols.qty)};
    const quantity=num(cols.strip);
