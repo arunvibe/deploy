@@ -589,13 +589,13 @@ document.getElementById('medicineExcelFile')?.addEventListener('change',async e=
    const company=norm(cols.company)||'Not specified';
    const name=baseName.toLowerCase().endsWith(company.toLowerCase())&&company!=='Not specified'?norm(baseName.slice(0,-company.length)):baseName;
    if(!name)return;
-   const rawCategory=norm(cols['medicine category']||cols['medicine category ']||cols.category||Object.entries(cols).find(([k])=>k.startsWith('medicine cate'))?.[1])||'Medicine';const categoryAliases={tablet:'Tablet',tablets:'Tablet',tab:'Tablet',capsule:'Capsule',capsules:'Capsule',cap:'Capsule',softgel:'Softgel',softgels:'Softgel',syrup:'Syrup',syrups:'Syrup',liquid:'Syrup',liquids:'Syrup',arishtam:'Arishtam',oil:'Oil',ointment:'Ointment',cream:'Ointment',choornam:'Choornam',churnam:'Choornam',powder:'Choornam',legiyam:'Legiyam',lehyam:'Legiyam',kashayam:'Kashayam',decoction:'Kashayam'};const category=categoryAliases[rawCategory.toLowerCase()]||rawCategory.charAt(0).toUpperCase()+rawCategory.slice(1).toLowerCase();
+   const rawCategory=norm(cols['medicine category']||cols['medicine category ']||cols.category||Object.entries(cols).find(([k])=>k.startsWith('medicine cate'))?.[1])||'Medicine';const mrpCell=Object.entries(cols).find(([k])=>/^mrp(?:\b|\s|=)/i.test(k))?.[1]??cols.mrp;const categoryAliases={tablet:'Tablet',tablets:'Tablet',tab:'Tablet',capsule:'Capsule',capsules:'Capsule',cap:'Capsule',softgel:'Softgel',softgels:'Softgel',syrup:'Syrup',syrups:'Syrup',liquid:'Syrup',liquids:'Syrup',arishtam:'Arishtam',oil:'Oil',ointment:'Ointment',cream:'Ointment',choornam:'Choornam',churnam:'Choornam',powder:'Choornam',legiyam:'Legiyam',lehyam:'Legiyam',kashayam:'Kashayam',decoction:'Kashayam'};const category=categoryAliases[rawCategory.toLowerCase()]||rawCategory.charAt(0).toUpperCase()+rawCategory.slice(1).toLowerCase();
    const key=(name+'|'+company).toLowerCase();
-   const x=products.get(key)||{name,company,category,paid:0,free:0,mrp:parseMrp(cols['mrp=sum(']||cols.mrp),rate:num(cols.rate),gst:num(String(cols.gst??'').replace('%','')),unitCost:num(cols['our price']),pack:norm(cols.qty)};
+   const x=products.get(key)||{name,company,category,paid:0,free:0,mrp:parseMrp(mrpCell),rate:num(cols.rate),gst:num(String(cols.gst??'').replace('%','')),unitCost:num(cols['our price']),pack:norm(cols.qty)};
    const quantity=num(cols.strip);
    if(free)x.free+=quantity;else x.paid+=quantity;
    if(category)x.category=category;
-   if(!x.mrp)x.mrp=parseMrp(cols['mrp=sum(']||cols.mrp);
+   if(!x.mrp)x.mrp=parseMrp(mrpCell);
    if(!x.rate)x.rate=num(cols.rate);
    if(!x.gst)x.gst=num(String(cols.gst??'').replace('%',''));
    if(!x.unitCost)x.unitCost=num(cols['our price']);
@@ -603,7 +603,7 @@ document.getElementById('medicineExcelFile')?.addEventListener('change',async e=
    products.set(key,x);
   });
   const items=[...products.values()];if(!items.length)throw new Error('No medicine rows found. Check the Name column.');
-  const summary=items.map(x=>x.name+' | '+x.company+' | '+x.category+' | paid '+x.paid+' | free '+x.free).join('\\n');
+  const summary=items.map(x=>x.name+' | '+x.company+' | '+x.category+' | MRP ₹'+Number(x.mrp||0).toFixed(2)+' | paid '+x.paid+' | free '+x.free).join('\\n');
   if(!confirm('Import/update '+items.length+' products from '+file.name+'?\\n\\n'+summary+'\\n\\nOnly records previously imported from Excel will be updated. Other inventory and transactions remain unchanged.'))return;
   const imported=state.medicines.filter(m=>m.importSource==='AVP stock list 31/08/2026'||m.importSource==='Excel stock import'||m.batch==='Excel opening stock');
   const makeKey=(name,company)=>(norm(name).replace(/\\s+free$/i,'').toLowerCase()+'|'+norm(company).toLowerCase());
