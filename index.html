@@ -579,6 +579,7 @@ document.getElementById('medicineExcelFile')?.addEventListener('change',async e=
   const wb=XLSX.read(await file.arrayBuffer(),{type:'array'}),sheet=wb.Sheets[wb.SheetNames[0]],rows=XLSX.utils.sheet_to_json(sheet,{defval:''});
   const norm=v=>String(v??'').replace(/\\s+/g,' ').trim();
   const num=v=>{const n=Number(String(v??'').replace(/,/g,''));return Number.isFinite(n)?n:0};
+  const parseMrp=v=>{const raw=String(v??'').replace(/,/g,'').trim();const match=raw.match(/^[-+]?(?:\\d+\\.?\\d*|\\.\\d+)/);return match?Number(match[0]):0};
   const products=new Map();
   rows.forEach(row=>{
    const cols={};Object.keys(row).forEach(k=>cols[norm(k).toLowerCase()]=row[k]);
@@ -590,11 +591,11 @@ document.getElementById('medicineExcelFile')?.addEventListener('change',async e=
    if(!name)return;
    const rawCategory=norm(cols['medicine category']||cols['medicine category ']||cols.category||Object.entries(cols).find(([k])=>k.startsWith('medicine cate'))?.[1])||'Medicine';const categoryAliases={tablet:'Tablet',tablets:'Tablet',tab:'Tablet',capsule:'Capsule',capsules:'Capsule',cap:'Capsule',softgel:'Softgel',softgels:'Softgel',syrup:'Syrup',syrups:'Syrup',liquid:'Syrup',liquids:'Syrup',arishtam:'Arishtam',oil:'Oil',ointment:'Ointment',cream:'Ointment',choornam:'Choornam',churnam:'Choornam',powder:'Choornam',legiyam:'Legiyam',lehyam:'Legiyam',kashayam:'Kashayam',decoction:'Kashayam'};const category=categoryAliases[rawCategory.toLowerCase()]||rawCategory.charAt(0).toUpperCase()+rawCategory.slice(1).toLowerCase();
    const key=(name+'|'+company).toLowerCase();
-   const x=products.get(key)||{name,company,category,paid:0,free:0,mrp:num(cols['mrp=sum(']||cols.mrp),rate:num(cols.rate),gst:num(String(cols.gst??'').replace('%','')),unitCost:num(cols['our price']),pack:norm(cols.qty)};
+   const x=products.get(key)||{name,company,category,paid:0,free:0,mrp:parseMrp(cols['mrp=sum(']||cols.mrp),rate:num(cols.rate),gst:num(String(cols.gst??'').replace('%','')),unitCost:num(cols['our price']),pack:norm(cols.qty)};
    const quantity=num(cols.strip);
    if(free)x.free+=quantity;else x.paid+=quantity;
    if(category)x.category=category;
-   if(!x.mrp)x.mrp=num(cols['mrp=sum(']||cols.mrp);
+   if(!x.mrp)x.mrp=parseMrp(cols['mrp=sum(']||cols.mrp);
    if(!x.rate)x.rate=num(cols.rate);
    if(!x.gst)x.gst=num(String(cols.gst??'').replace('%',''));
    if(!x.unitCost)x.unitCost=num(cols['our price']);
