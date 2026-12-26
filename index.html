@@ -215,6 +215,35 @@ tbody tr:hover td{background:#f5faf7}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;scroll-behavior:auto!important}}
 
+
+/* Issue Medicine visual refresh */
+.issue-page-form{max-width:1180px!important;padding:clamp(18px,2.8vw,32px)!important;border:1px solid #dce5ef!important;border-radius:20px!important;box-shadow:0 14px 40px rgba(24,44,74,.07)!important}
+.issue-page-form .issue-intro{align-items:center;padding:18px 20px!important;margin-bottom:22px!important;background:linear-gradient(110deg,#edf5ff,#f7fbff)!important;border:1px solid #d9e7f7!important;border-radius:15px!important}
+.issue-page-form .issue-intro>span:first-child{width:42px;height:42px;display:grid;place-items:center;border-radius:12px;background:#dcecff;color:#1762a5;font-size:22px!important}
+.issue-page-form .issue-section{padding:20px!important;margin-bottom:18px!important;border:1px solid #e1e8f0!important;border-radius:16px!important;box-shadow:0 3px 12px rgba(24,44,74,.025)}
+.issue-page-form .section-heading{padding-bottom:12px;margin-bottom:17px!important;border-bottom:1px solid #edf1f5}
+.issue-page-form .section-heading h3{font-size:15px!important;font-weight:750;letter-spacing:-.01em}
+.issue-page-form .section-heading h3:before{content:"";display:inline-block;width:4px;height:15px;margin-right:9px;vertical-align:-2px;border-radius:5px;background:#26815d}
+.issue-page-form .section-heading p{font-size:12px!important;line-height:1.5}
+.issue-page-form .medicine-line{position:relative;padding:18px!important;margin-bottom:14px!important;background:#f8fafc!important;border:1px solid #dce5ef!important;border-radius:14px!important}
+.issue-page-form .medicine-line .toolbar{align-items:center;padding-bottom:10px;border-bottom:1px solid #e7edf3}
+.issue-page-form .medicine-line .toolbar b{font-size:13px;color:#263b52}
+.issue-page-form .medicine-line .formgrid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:0 16px!important}
+.issue-page-form .medicine-line .field{min-width:0;margin-bottom:13px}
+.issue-page-form .medicine-line .field>label{font-size:11px;font-weight:700;color:#52657a;margin-bottom:6px}
+.issue-page-form .medicine-line input,.issue-page-form .medicine-line select{min-height:42px;border-radius:9px;border-color:#d5dfe9;background:#fff}
+.issue-page-form .medicine-line .line-medicine{font-weight:650}
+.issue-page-form .medicine-line .line-batch{border-color:#b8d2c5;background:#f4faf6;font-weight:600}
+.issue-page-form .medicine-line .line-stock,.issue-page-form .medicine-line .line-batch-info{display:block;margin-top:7px;line-height:1.5;font-size:11px;color:#536b80}
+.issue-page-form .medicine-line .line-qty{background:#edf5ff!important;border:1px solid #c9ddf5!important;color:#174f85;font-size:17px;font-weight:800}
+.issue-page-form .medicine-line .line-preview{grid-column:1/-1;padding:12px 14px!important;border:1px solid #dce8f4;border-radius:10px;background:#eef5fb!important;color:#36516d!important;font-size:12px;line-height:1.65}
+.issue-page-form #visitTotals{padding:17px 19px!important;border:1px solid #cfe4d8;border-radius:13px;background:#f0f8f3!important;color:#234d39;font-weight:650;line-height:1.8}
+.issue-page-form .issue-bottom-grid{gap:16px!important}
+.issue-page-form .issue-bottom-grid input{min-height:43px}
+.issue-page-form .formactions{z-index:4;margin-top:6px;padding:14px 0 2px!important;background:rgba(255,255,255,.97)!important;backdrop-filter:blur(8px)}
+.issue-page-form .formactions button[type=submit]{min-width:160px;min-height:44px;font-weight:750;border-radius:10px}
+@media(max-width:850px){.issue-page-form .medicine-line .formgrid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:600px){.issue-page-form{padding:12px!important;border-radius:13px!important}.issue-page-form .issue-section{padding:14px!important}.issue-page-form .medicine-line{padding:13px!important}.issue-page-form .medicine-line .formgrid{grid-template-columns:1fr!important}.issue-page-form .section-heading{align-items:flex-start}.issue-page-form .section-heading .btn{white-space:nowrap}.issue-page-form .formactions{gap:8px}.issue-page-form .formactions button{flex:1}}
 </style>
 </head>
 <body>
