@@ -619,12 +619,12 @@ document.getElementById('medicineExcelFile')?.addEventListener('change',async e=
   const summary=items.map(x=>x.name+' | '+x.company+' | '+x.category+' | MRP ₹'+Number(x.mrp||0).toFixed(2)+' | pack '+x.pack+' | paid strips '+x.paid+' | free strips '+x.free).join('\\n');
   if(!confirm('Import/update '+items.length+' products from '+file.name+'?\\n\\n'+summary+'\\n\\nOnly records previously imported from Excel will be updated. Other inventory and transactions remain unchanged.'))return;
   const imported=state.medicines.filter(m=>m.importSource==='AVP stock list 31/08/2026'||m.importSource==='Excel stock import'||m.batch==='Excel opening stock');
-  const makeKey=(name,company,category,unitCost,mrp)=>([norm(name).replace(/\\s+free$/i,'').toLowerCase(),norm(company).toLowerCase(),norm(category).toLowerCase(),Number(unitCost||0).toFixed(6),Number(mrp||0).toFixed(4)].join('|'));
+  const makeKey=(name,company,category,unitCost,mrp,packSize)=>([norm(name).replace(/\\s+free$/i,'').toLowerCase(),norm(company).toLowerCase(),norm(category).toLowerCase(),norm(packSize).toLowerCase(),Number(unitCost||0).toFixed(6),Number(mrp||0).toFixed(4)].join('|'));
   const oldByKey=new Map();
-  imported.forEach(m=>{const key=makeKey(m.name,m.company||m.distributor||'Not specified',m.category,m.unitCost,m.mrp);if(!oldByKey.has(key))oldByKey.set(key,[]);oldByKey.get(key).push(m)});
+  imported.forEach(m=>{const key=makeKey(m.name,m.company||m.distributor||'Not specified',m.category,m.unitCost,m.mrp,m.packSize);if(!oldByKey.has(key))oldByKey.set(key,[]);oldByKey.get(key).push(m)});
   let added=0,updated=0;const stamp=Date.now();
   items.forEach(x=>{
-   const matches=oldByKey.get(makeKey(x.name,x.company,x.category,x.unitCost,x.mrp))||[];
+   const matches=oldByKey.get(makeKey(x.name,x.company,x.category,x.unitCost,x.mrp,x.pack))||[];
    let m=matches.shift();
    if(!m){m={id:state.nextId++,name:x.name,category:x.category,batch:'Excel opening stock',stock:0,freeStock:0,min:0,expiry:'',createdAt:stamp};state.medicines.push(m);added++}else updated++;
    m.name=x.name;m.category=x.category;m.stock=x.paid;m.freeStock=x.free;m.packSize=x.pack;m.unitCost=x.unitCost;m.mrp=x.mrp;m.baseUnitCost=x.rate;m.gstRate=x.gst;m.company=x.company;m.distributor=x.company;m.batch='Excel opening stock';m.invoice='Excel stock import';m.importSource='Excel stock import';
