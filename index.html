@@ -244,6 +244,28 @@ tbody tr:hover td{background:#f5faf7}
 .issue-page-form .formactions button[type=submit]{min-width:160px;min-height:44px;font-weight:750;border-radius:10px}
 @media(max-width:850px){.issue-page-form .medicine-line .formgrid{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 @media(max-width:600px){.issue-page-form{padding:12px!important;border-radius:13px!important}.issue-page-form .issue-section{padding:14px!important}.issue-page-form .medicine-line{padding:13px!important}.issue-page-form .medicine-line .formgrid{grid-template-columns:1fr!important}.issue-page-form .section-heading{align-items:flex-start}.issue-page-form .section-heading .btn{white-space:nowrap}.issue-page-form .formactions{gap:8px}.issue-page-form .formactions button{flex:1}}
+
+/* Subtle, accessible MediTrack motion */
+@keyframes mtFadeUp{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+@keyframes mtNoticeIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:translateY(0)}}
+@keyframes mtHeroGlow{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+.pagehead{animation:mtFadeUp .45s ease-out both}
+.pagehead h1{letter-spacing:-.035em}
+#dashboardPage .metric{animation:mtFadeUp .45s ease-out both;transition:transform .2s ease,box-shadow .2s ease,border-color .2s ease}
+#dashboardPage .metric:nth-child(2){animation-delay:.04s}
+#dashboardPage .metric:nth-child(3){animation-delay:.08s}
+#dashboardPage .metric:nth-child(4){animation-delay:.12s}
+#dashboardPage .metric:nth-child(5){animation-delay:.16s}
+#dashboardPage .metric:nth-child(6){animation-delay:.20s}
+#dashboardPage .metric:nth-child(7){animation-delay:.24s}
+#dashboardPage .metric:nth-child(8){animation-delay:.28s}
+#dashboardPage .metric:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(23,32,51,.08);border-color:#d5e8df}
+.pagehead{background-size:180% 180%;animation:mtFadeUp .45s ease-out both,mtHeroGlow 18s ease-in-out infinite}
+.notice:not(.hidden){animation:mtNoticeIn .22s ease-out both}
+.btn,.nav button{transition:background-color .18s ease,color .18s ease,border-color .18s ease,box-shadow .18s ease,transform .18s ease}
+.btn:hover:not(:disabled){transform:translateY(-1px)}
+.btn:active:not(:disabled){transform:translateY(0)}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 </head>
 <body>
